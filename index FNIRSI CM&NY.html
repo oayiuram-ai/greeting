@@ -1,0 +1,1983 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Season's Greetings | FNIRSI</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Unified Inter (400, 500, 600, 700) for Executive Business Clarity -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            fnirsi: {
+              sky: '#009AE6',
+              azure: '#38BDF8',
+              ice: '#BAE6FD',
+              deep: '#0077B6',
+              navy: '#0F2942',
+              slate: '#334E68',
+              muted: '#627D98',
+              mist: '#F0F7FC',
+              line: '#DCEBF7',
+            },
+            champagne: {
+              300: '#E8D8A6',
+              400: '#C9AD6A',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style id="custom-styles">
+    /* ============================================================
+       BASE LUMINOUS PORCELAIN-WHITE & SKY-BLUE WINTER CANVAS
+       ============================================================ */
+    * {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: radial-gradient(circle at 50% 16%, #ffffff 0%, #f4fafe 48%, #e4f2fb 100%);
+      color: #0f2942;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle Tactile Cotton-Paper Grain */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0.22;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.18'/%3E%3C/svg%3E");
+    }
+
+    /* Fullscreen Interactive Canvas (Snowfall, Santa Sleigh & Fireworks) */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: auto;
+    }
+
+    /* Soft Luminous Center Halo */
+    .ambient-halo {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: min(820px, 96vw);
+      height: min(820px, 96vw);
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.96) 0%, rgba(224, 242, 254, 0.45) 46%, rgba(240, 247, 252, 0) 75%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Frosted Porcelain Pill Toolbar + Clean Recording Mode Fade */
+    .glass-toolbar {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 154, 230, 0.16);
+      box-shadow: 0 10px 30px rgba(15, 41, 66, 0.08);
+      transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-toolbar.recording-hidden {
+      opacity: 0 !important;
+      transform: translateY(-10px) scale(0.96);
+      pointer-events: none !important;
+    }
+
+    /* Twinkling Ornament Animation on Architectural Christmas Tree */
+    @keyframes ornamentTwinkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    .tree-ornament-1 {
+      animation: ornamentTwinkle 2.8s ease-in-out infinite;
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+    .tree-ornament-2 {
+      animation: ornamentTwinkle 3.4s ease-in-out 0.9s infinite;
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+    .tree-ornament-3 {
+      animation: ornamentTwinkle 3.1s ease-in-out 1.7s infinite;
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+
+    /* ============================================================
+       STAGE 1: PEARL-WHITE 3D ENVELOPE WITH SKY-BLUE LINING
+       ============================================================ */
+    .envelope-stage {
+      perspective: 1500px;
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-stage.receded {
+      opacity: 0;
+      transform: translateY(64px) scale(0.9);
+      pointer-events: none;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .envelope-float {
+      animation: floatGentle 5.5s ease-in-out infinite;
+    }
+
+    .envelope-stage.opening .envelope-float {
+      animation: none;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: min(440px, 88vw);
+      height: min(292px, 58vw);
+      transform-style: preserve-3d;
+      cursor: pointer;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-wrapper:hover {
+      transform: translateY(-3px) scale(1.012);
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      background: linear-gradient(160deg, #e0f2fe 0%, #bae6fd 100%);
+      box-shadow:
+        0 26px 54px rgba(15, 41, 66, 0.13),
+        0 8px 20px rgba(0, 154, 230, 0.08),
+        0 0 0 1px rgba(0, 154, 230, 0.18);
+      overflow: hidden;
+    }
+
+    .envelope-lining-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.28;
+      background-image:
+        radial-gradient(circle at 24px 24px, #009ae6 1px, transparent 1px),
+        radial-gradient(circle at 12px 12px, #ffffff 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Inner Card Peek */
+    .envelope-inner-card {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      top: 10%;
+      bottom: 8%;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid rgba(0, 154, 230, 0.2);
+      box-shadow: 0 6px 20px rgba(15, 41, 66, 0.07);
+      transform: translateY(0);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 20px;
+    }
+
+    .envelope-stage.opening .envelope-inner-card {
+      transform: translateY(-56%);
+    }
+
+    .envelope-front-left {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ffffff 0%, #f4f9fd 100%);
+      clip-path: polygon(0 0, 52% 54%, 0 100%);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .envelope-front-right {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      background: linear-gradient(225deg, #fbfdff 0%, #eef6fc 100%);
+      clip-path: polygon(100% 0, 48% 54%, 100% 100%);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .envelope-front-bottom {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      background: linear-gradient(0deg, #f3f9fd 0%, #ffffff 100%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .envelope-creases {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 0.72s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 6;
+      filter: drop-shadow(0 6px 12px rgba(15, 41, 66, 0.09));
+    }
+
+    .envelope-flap-shape {
+      width: 100%;
+      height: 100%;
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+      background: linear-gradient(180deg, #ffffff 0%, #f2f8fd 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+
+    .envelope-stage.opening .envelope-flap {
+      transform: rotateX(176deg);
+      z-index: 1;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% {
+        box-shadow:
+          0 10px 24px rgba(0, 119, 182, 0.28),
+          0 0 0 0 rgba(0, 154, 230, 0.35),
+          inset 0 2px 5px rgba(255, 255, 255, 0.75);
+      }
+      50% {
+        box-shadow:
+          0 12px 28px rgba(0, 119, 182, 0.36),
+          0 0 0 8px rgba(0, 154, 230, 0),
+          inset 0 2px 5px rgba(255, 255, 255, 0.85);
+      }
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 53%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(1);
+      width: 66px;
+      height: 66px;
+      border-radius: 9999px;
+      z-index: 8;
+      background: radial-gradient(circle at 32% 28%, #5cc4f5 0%, #009ae6 52%, #006da8 100%);
+      animation: sealPulse 3.2s ease-in-out infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .wax-seal::after {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+    }
+
+    .envelope-wrapper:hover .wax-seal {
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    .envelope-stage.opening .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1.4);
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       STAGE 2: PURE WHITE SWISS-MODERN EXECUTIVE GREETING CARD
+       ============================================================ */
+    .card-stage {
+      perspective: 1500px;
+      opacity: 0;
+      transform: translateY(36px) scale(0.94);
+      pointer-events: none;
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-stage.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .executive-card {
+      position: relative;
+      background: #ffffff;
+      color: #0f2942;
+      border-radius: 20px;
+      box-shadow:
+        0 28px 64px rgba(15, 41, 66, 0.11),
+        0 8px 24px rgba(0, 154, 230, 0.06),
+        0 0 0 1px rgba(0, 154, 230, 0.14);
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out;
+      overflow: hidden;
+    }
+
+    /* Tooltip Styling */
+    .ctrl-btn {
+      position: relative;
+    }
+
+    .ctrl-tooltip {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-4px);
+      background: #0f2942;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: 0 6px 16px rgba(15, 41, 66, 0.18);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .ctrl-btn:hover .ctrl-tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Slide-over Customization Drawer */
+    .drawer-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-panel {
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .drawer-backdrop.open .drawer-panel {
+      transform: translateX(0);
+    }
+
+    /* Toast Notification */
+    .toast-banner {
+      transform: translate(-50%, 24px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toast-banner.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="relative min-h-screen flex items-center justify-center p-4 sm:p-6">
+  <!-- Interactive Snowfall, Santa Sleigh & Sky-Blue Fireworks Canvas -->
+  <canvas id="fx-canvas" aria-label="Interactive snowfall, Santa sleigh, and fireworks backdrop" width="757" height="661"></canvas>
+
+  <!-- Subtle Cotton-Paper Grain -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Soft Center Halo -->
+  <div class="ambient-halo" aria-hidden="true"></div>
+
+  <!-- Subtle Architectural Sky-Blue Pine Silhouettes in Bottom Viewport Corners -->
+  <div class="fixed bottom-0 left-0 z-[2] pointer-events-none opacity-45" aria-hidden="true">
+    <svg class="w-40 sm:w-56 h-auto" viewBox="0 0 240 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="48,26 14,142 82,142" fill="#BAE6FD" opacity="0.55"></polygon>
+      <polygon points="48,54 20,142 76,142" fill="#7DD3FC" opacity="0.45"></polygon>
+      <polygon points="104,58 74,146 134,146" fill="#38BDF8" opacity="0.32"></polygon>
+      <polygon points="154,84 130,150 178,150" fill="#009AE6" opacity="0.22"></polygon>
+      <path d="M0 142 Q90 132 220 154 L220 160 L0 160 Z" fill="#E0F2FE"></path>
+    </svg>
+  </div>
+
+  <div class="fixed bottom-0 right-0 z-[2] pointer-events-none opacity-45" aria-hidden="true">
+    <svg class="w-40 sm:w-56 h-auto" viewBox="0 0 240 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="190,22 154,142 226,142" fill="#BAE6FD" opacity="0.55"></polygon>
+      <polygon points="190,52 162,142 218,142" fill="#7DD3FC" opacity="0.45"></polygon>
+      <polygon points="134,62 104,146 164,146" fill="#38BDF8" opacity="0.32"></polygon>
+      <polygon points="84,88 60,150 108,150" fill="#009AE6" opacity="0.22"></polygon>
+      <path d="M240 142 Q150 132 20 154 L20 160 L240 160 Z" fill="#E0F2FE"></path>
+    </svg>
+  </div>
+
+  <!-- ============================================================
+       TOP-RIGHT FROSTED PILL TOOLBAR (HIDEABLE FOR SCREEN RECORDING)
+       ============================================================ -->
+  <nav id="floating-toolbar" aria-label="Greeting card controls" class="fixed top-4 right-4 sm:top-6 sm:right-6 z-40 glass-toolbar rounded-full px-2 py-1.5 flex items-center gap-1 sm:gap-1.5" aria-hidden="false">
+    <!-- Customize & Share Drawer Button -->
+    <button id="btn-customize" type="button" class="ctrl-btn p-2.5 rounded-full text-fnirsi-navy hover:text-fnirsi-sky hover:bg-fnirsi-mist transition-colors focus:outline-none focus:ring-2 focus:ring-fnirsi-sky/40" aria-label="Customize &amp; Share Card">
+      <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"></path>
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 7.125L16.862 4.487"></path>
+      </svg>
+      <span class="ctrl-tooltip">Customize &amp; Share</span>
+    </button>
+
+    <!-- Fireworks & Santa Sleigh Trigger -->
+    <button id="btn-fireworks" type="button" class="ctrl-btn p-2.5 rounded-full text-fnirsi-navy hover:text-fnirsi-sky hover:bg-fnirsi-mist transition-colors focus:outline-none focus:ring-2 focus:ring-fnirsi-sky/40" aria-label="Launch Fireworks">
+      <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"></path>
+      </svg>
+      <span class="ctrl-tooltip">Fireworks</span>
+    </button>
+
+    <!-- Audio Toggle Button -->
+    <button id="btn-audio" type="button" class="ctrl-btn p-2.5 rounded-full text-fnirsi-navy hover:text-fnirsi-sky hover:bg-fnirsi-mist transition-colors focus:outline-none focus:ring-2 focus:ring-fnirsi-sky/40" aria-label="Toggle Music Box Audio" aria-pressed="false">
+      <!-- Muted Icon -->
+      <svg id="icon-audio-off" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"></path>
+      </svg>
+      <!-- Playing Icon -->
+      <svg id="icon-audio-on" class="w-4 h-4 sm:w-5 sm:h-5 hidden text-fnirsi-sky" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"></path>
+      </svg>
+      <span id="tooltip-audio" class="ctrl-tooltip">Music: Off</span>
+    </button>
+
+    <!-- Replay Envelope Button -->
+    <button id="btn-replay" type="button" class="ctrl-btn p-2.5 rounded-full text-fnirsi-navy hover:text-fnirsi-sky hover:bg-fnirsi-mist transition-colors focus:outline-none focus:ring-2 focus:ring-fnirsi-sky/40" aria-label="Replay Envelope Animation">
+      <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"></path>
+      </svg>
+      <span class="ctrl-tooltip">Replay</span>
+    </button>
+
+    <!-- NEW: Hide Toolbar for Clean Screen Recording (Shortcut: H) -->
+    <button id="btn-hide-toolbar" type="button" title="Hide Toolbar for Recording (Shortcut: H)" class="ctrl-btn p-2.5 rounded-full text-fnirsi-navy hover:text-fnirsi-sky hover:bg-fnirsi-mist transition-colors focus:outline-none focus:ring-2 focus:ring-fnirsi-sky/40" aria-label="Hide Toolbar for Recording (Shortcut: H)">
+      <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88"></path>
+      </svg>
+      <span class="ctrl-tooltip">Hide Toolbar (H)</span>
+    </button>
+  </nav>
+
+  <!-- ============================================================
+       MAIN INTERACTIVE STAGE CONTAINER
+       ============================================================ -->
+  <main class="relative z-10 w-full max-w-2xl mx-auto flex items-center justify-center min-h-[84vh] pointer-events-none">
+    <!-- STAGE 1: PEARL-WHITE 3D ENVELOPE -->
+    <section id="envelope-stage" class="envelope-stage absolute inset-0 flex flex-col items-center justify-center pointer-events-auto" aria-label="Holiday greeting envelope">
+      <div class="envelope-float flex flex-col items-center">
+        <div id="envelope-trigger" role="button" tabindex="0" aria-label="Open holiday greeting envelope" class="envelope-wrapper focus:outline-none">
+          <!-- Envelope Back & Soft Sky-Blue Inner Lining -->
+          <div class="envelope-back">
+            <div class="envelope-lining-pattern"></div>
+          </div>
+
+          <!-- Inner Pure-White Card Peek -->
+          <div class="envelope-inner-card">
+            <span class="text-sm sm:text-base font-bold tracking-tight text-fnirsi-navy">
+              Season's Greetings
+            </span>
+            <span class="text-[11px] sm:text-xs font-medium text-fnirsi-sky mt-1">
+              Merry Christmas &amp; Best Wishes for 2027
+            </span>
+          </div>
+
+          <!-- Crisp Pearl-White Front Folds -->
+          <div class="envelope-front-left"></div>
+          <div class="envelope-front-right"></div>
+          <div class="envelope-front-bottom"></div>
+
+          <!-- Delicate Envelope Crease Lines -->
+          <svg class="envelope-creases w-full h-full" viewBox="0 0 440 292" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 0 L220 156 L440 0" fill="none" stroke="rgba(0,154,230,0.14)" stroke-width="1"></path>
+            <path d="M0 292 L220 140 L440 292" fill="none" stroke="rgba(0,154,230,0.16)" stroke-width="1"></path>
+          </svg>
+
+          <!-- Subtle Ice-Blue Pine Branch & Snowflake Line Art on Bottom-Left of Envelope -->
+          <div class="absolute bottom-3.5 left-4 z-[6] pointer-events-none opacity-65" aria-hidden="true">
+            <svg class="w-12 h-10" viewBox="0 0 56 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="16,8 6,34 26,34" stroke="#009AE6" stroke-width="1.2" fill="rgba(0,154,230,0.06)"></polygon>
+              <line x1="16" y1="34" x2="16" y2="39" stroke="#009AE6" stroke-width="1.2" stroke-linecap="round"></line>
+              <path d="M38 14v12M32 20h12M34 16l8 8M42 16l-8 8" stroke="#38BDF8" stroke-width="1.1" stroke-linecap="round"></path>
+            </svg>
+          </div>
+
+          <!-- FNIRSI Mark Printed on Bottom-Right Corner of White Envelope -->
+          <div class="absolute bottom-4 right-5 z-[6] pointer-events-none opacity-90">
+            <svg class="h-3.5 sm:h-4 w-auto" viewBox="0 0 360 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="FNIRSI">
+              <path d="M16 62V26C16 17.5 22.5 12 31 12H56M16 36H76M76 62V12L122 62V12" stroke="#009AE6" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M148 12V62" stroke="#009AE6" stroke-width="11" stroke-linecap="round"></path>
+              <path d="M174 62V12H208C218.5 12 225 18 225 26.5C225 35 218.5 41 208 41H174M202 41L226 62H272C281 62 287 56.5 287 49.5C287 42.5 281 37 272 37H255C246 37 240 31.5 240 24.5C240 17.5 246 12 255 12H285" stroke="#009AE6" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M312 32V62" stroke="#009AE6" stroke-width="11" stroke-linecap="round"></path>
+              <circle cx="312" cy="14" r="8.5" fill="#F39200"></circle>
+              <circle cx="331" cy="14.5" r="6.8" fill="#009944"></circle>
+              <circle cx="346.5" cy="15" r="5" fill="#009AE6"></circle>
+            </svg>
+          </div>
+
+          <!-- Top Flap -->
+          <div class="envelope-flap">
+            <div class="envelope-flap-shape"></div>
+          </div>
+
+          <!-- Embossed Sky-Blue & Silver Snowflake Wax Seal -->
+          <div class="wax-seal" aria-hidden="true">
+            <svg class="w-8 h-8 text-white drop-shadow-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+              <path stroke-linecap="round" d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"></path>
+              <path stroke-linecap="round" d="M12 5l-2-2m2 2l2-2M12 19l-2 2m2-2l2 2M5 12l-2-2m2 2l-2 2M19 12l2-2m-2 2l2 2"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 2: PURE WHITE SWISS-MODERN EXECUTIVE GREETING CARD -->
+    <section id="card-stage" class="card-stage w-full max-w-[620px] px-1 sm:px-2" aria-label="FNIRSI Executive Christmas greeting card" aria-hidden="true">
+      <article id="executive-card" class="executive-card px-7 py-7 sm:px-11 sm:py-9 text-left" style="transform: rotateX(0deg) rotateY(0deg);">
+        <!-- TOP ROW: Left-aligned FNIRSI SVG logo ONLY; right side completely blank -->
+        <header class="pb-5 border-b border-fnirsi-line flex items-center justify-start">
+          <svg class="h-6 sm:h-7 w-auto" viewBox="0 0 360 72" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FNIRSI">
+            <!-- F with crossbar connecting smoothly into N -->
+            <path d="M16 62V26C16 17.5 22.5 12 31 12H56M16 36H76M76 62V12L122 62V12" stroke="#009AE6" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"></path>
+            <!-- I -->
+            <path d="M148 12V62" stroke="#009AE6" stroke-width="11" stroke-linecap="round"></path>
+            <!-- R flowing smoothly into S -->
+            <path d="M174 62V12H208C218.5 12 225 18 225 26.5C225 35 218.5 41 208 41H174M202 41L226 62H272C281 62 287 56.5 287 49.5C287 42.5 281 37 272 37H255C246 37 240 31.5 240 24.5C240 17.5 246 12 255 12H285" stroke="#009AE6" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"></path>
+            <!-- Dotless i stem -->
+            <path d="M312 32V62" stroke="#009AE6" stroke-width="11" stroke-linecap="round"></path>
+            <!-- Three decreasing dots: Orange, Green, Sky-Blue -->
+            <circle cx="312" cy="14" r="8.5" fill="#F39200"></circle>
+            <circle cx="331" cy="14.5" r="6.8" fill="#009944"></circle>
+            <circle cx="346.5" cy="15" r="5" fill="#009AE6"></circle>
+          </svg>
+        </header>
+
+        <!-- HEADER BLOCK: Left-aligned Headline & Subtitle + Sleek Geometric Sky-Blue Christmas Tree -->
+        <div class="pt-5 pb-4 flex items-center justify-between gap-4">
+          <div>
+            <h1 id="card-headline" class="text-3xl sm:text-4xl font-bold text-fnirsi-navy tracking-tight leading-tight">
+              Season's Greetings
+            </h1>
+            <p id="card-subtitle" class="text-sm sm:text-base font-medium text-fnirsi-sky mt-1.5">
+              Merry Christmas &amp; Best Wishes for 2027
+            </p>
+          </div>
+
+          <!-- Sleek Architectural Layered Geometric Sky-Blue Christmas Tree -->
+          <div class="shrink-0" aria-hidden="true">
+            <svg class="w-16 h-20 sm:w-20 sm:h-24" viewBox="0 0 84 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Soft Champagne-Gold Star -->
+              <polygon points="42,4 44.6,10.2 51.4,10.8 46.2,15.2 47.8,21.8 42,18.2 36.2,21.8 37.8,15.2 32.6,10.8 39.4,10.2" fill="#C9AD6A"></polygon>
+              <!-- Bottom Tier (Ice Sky-Blue) -->
+              <polygon points="42,40 12,78 72,78" fill="#BAE6FD"></polygon>
+              <!-- Middle Tier (Azure Sky-Blue) -->
+              <polygon points="42,28 18,60 66,60" fill="#38BDF8"></polygon>
+              <!-- Top Tier (FNIRSI Primary Sky-Blue) -->
+              <polygon points="42,18 25,42 59,42" fill="#009AE6"></polygon>
+              <!-- Minimalist Architectural Trunk -->
+              <rect x="38.5" y="78" width="7" height="10" rx="2" fill="#0F2942" opacity="0.75"></rect>
+              <!-- Subtle Twinkling Ornaments -->
+              <circle class="tree-ornament-1" cx="36" cy="36" r="2.2" fill="#FFFFFF"></circle>
+              <circle class="tree-ornament-2" cx="50" cy="52" r="2.4" fill="#E8D8A6"></circle>
+              <circle class="tree-ornament-3" cx="29" cy="69" r="2.4" fill="#009AE6"></circle>
+              <circle class="tree-ornament-1" cx="53" cy="71" r="2" fill="#FFFFFF"></circle>
+            </svg>
+          </div>
+        </div>
+
+        <!-- EXECUTIVE MESSAGE BODY (Refined, Compact Paragraph Rhythm) -->
+        <div class="space-y-2">
+          <p id="card-salutation" title="Click to edit customer name" class="inline-flex items-center gap-1.5 text-base sm:text-lg font-semibold text-fnirsi-navy rounded-md -mx-1.5 px-1.5 py-0.5 border border-transparent hover:border-fnirsi-sky/25 hover:bg-fnirsi-mist/80 transition-colors cursor-pointer">Dear Valued Partner,</p>
+          <div id="card-body" class="space-y-1.5 text-sm sm:text-[15px] leading-[1.52] text-fnirsi-slate font-normal"><p>As the holiday season approaches, we would like to express our sincere gratitude for your trust and partnership throughout 2026.</p><p>It has been a pleasure working with you, and we truly appreciate being part of your journey.</p><p>May this festive season bring you, your team, and your loved ones joy, peace, and happiness. May the New Year bring new opportunities, continued growth, and even greater success for us all.</p><p>We look forward to continuing our partnership in 2027!</p></div>
+        </div>
+
+        <!-- BOTTOM ROW: Crisp 1px silver-blue divider; Left-aligned signature ONLY; right side completely blank -->
+        <footer class="mt-5 pt-4 border-t border-fnirsi-line flex items-center justify-start">
+          <div>
+            <p id="card-closing" class="text-xs sm:text-sm font-normal text-fnirsi-muted">Warm regards,</p>
+            <div id="card-signature" class="mt-3.5 leading-snug"><p class="text-sm sm:text-base font-semibold text-fnirsi-navy">Marina</p><p class="text-xs sm:text-sm font-medium text-fnirsi-slate mt-0.5">FNIRSI Team</p></div>
+          </div>
+        </footer>
+      </article>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       SLIDE-OVER CUSTOMIZATION & CLIENT SHARING DRAWER
+       ============================================================ -->
+  <div id="drawer-backdrop" class="drawer-backdrop fixed inset-0 z-50 bg-fnirsi-navy/25 backdrop-blur-xs flex justify-end">
+    <aside role="dialog" aria-modal="true" aria-labelledby="drawer-title" class="drawer-panel w-full max-w-md h-full bg-white/95 backdrop-blur-xl border-l border-fnirsi-sky/20 shadow-2xl flex flex-col text-fnirsi-navy">
+      <!-- Drawer Header -->
+      <div class="px-6 py-5 border-b border-fnirsi-line flex items-center justify-between">
+        <div>
+          <h2 id="drawer-title" class="text-lg font-bold text-fnirsi-navy">
+            Customize &amp; Share
+          </h2>
+          <p class="text-xs text-fnirsi-muted mt-0.5">
+            Personalize recipient details, record clean video, or share link
+          </p>
+        </div>
+        <button id="btn-close-drawer" type="button" class="p-2 rounded-full text-fnirsi-muted hover:text-fnirsi-navy hover:bg-fnirsi-mist transition-colors" aria-label="Close customization panel">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Drawer Body -->
+      <div class="p-6 space-y-5 overflow-y-auto flex-1">
+        <!-- Live Customer Name & Personalized URL Generator -->
+        <div class="p-4 rounded-2xl bg-fnirsi-mist/90 border border-fnirsi-sky/25 space-y-3">
+          <div class="flex items-center justify-between">
+            <label for="input-salutation" class="block text-xs font-bold text-fnirsi-navy">
+              Customer Name / Greeting
+            </label>
+            <span class="text-[11px] font-medium text-fnirsi-sky">Updates Link Live</span>
+          </div>
+          <input id="input-salutation" type="text" value="Dear Valued Partner," class="w-full rounded-xl bg-white border border-fnirsi-line px-3.5 py-2.5 text-sm font-medium text-fnirsi-navy placeholder-fnirsi-muted/50 focus:outline-none focus:border-fnirsi-sky transition-colors" placeholder="e.g., Mr. Smith or Dear Mr. Smith,">
+
+          <div>
+            <label for="input-hosted-url" class="block text-[11px] font-semibold text-fnirsi-muted mb-1">
+              Your Hosted Card URL
+            </label>
+            <input id="input-hosted-url" type="url" value="https://hilarious-melomakarona-02e981.netlify.app/" class="w-full rounded-xl bg-white border border-fnirsi-line px-3 py-2 text-xs text-fnirsi-slate focus:outline-none focus:border-fnirsi-sky transition-colors" placeholder="https://hilarious-melomakarona-02e981.netlify.app/">
+          </div>
+
+          <!-- Live Generated Customer URL Preview -->
+          <div class="space-y-1.5">
+            <span class="block text-[11px] font-semibold text-fnirsi-muted">
+              Generated Customer Link (Auto-hides toolbar)
+            </span>
+            <div id="generated-link-preview" class="w-full rounded-xl bg-white/90 border border-fnirsi-line px-3 py-2 text-[11px] font-mono text-fnirsi-deep break-all select-all">https://hilarious-melomakarona-02e981.netlify.app/?clean=1</div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-0.5">
+            <button id="btn-copy-link" type="button" class="py-2.5 px-3 rounded-xl bg-fnirsi-sky hover:bg-fnirsi-deep text-white text-xs font-semibold shadow-xs transition-colors flex items-center justify-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"></path>
+              </svg>
+              <span>Copy Customer Link</span>
+            </button>
+            <button id="btn-download-html" type="button" class="py-2.5 px-3 rounded-xl bg-white hover:bg-fnirsi-mist border border-fnirsi-sky/30 text-fnirsi-navy text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-fnirsi-sky" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"></path>
+              </svg>
+              <span>Download index.html</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- B2B English Message Presets -->
+        <div>
+          <span class="block text-xs font-semibold text-fnirsi-navy mb-2">
+            Executive Message Presets
+          </span>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <button type="button" data-preset="classic" class="preset-btn px-3 py-2 rounded-xl text-xs font-medium border border-fnirsi-sky bg-fnirsi-sky text-white transition-colors">
+              Warm Partnership
+            </button>
+            <button type="button" data-preset="concise" class="preset-btn px-3 py-2 rounded-xl text-xs font-medium border border-fnirsi-line bg-fnirsi-mist/70 text-fnirsi-navy hover:bg-fnirsi-mist transition-colors">
+              Concise Executive
+            </button>
+            <button type="button" data-preset="forward" class="preset-btn px-3 py-2 rounded-xl text-xs font-medium border border-fnirsi-line bg-fnirsi-mist/70 text-fnirsi-navy hover:bg-fnirsi-mist transition-colors">
+              Innovation 2027
+            </button>
+          </div>
+        </div>
+
+        <!-- Greeting Message Body -->
+        <div>
+          <label for="input-body" class="block text-xs font-semibold text-fnirsi-navy mb-1.5">
+            Greeting Message
+          </label>
+          <textarea id="input-body" rows="6" class="w-full rounded-xl bg-fnirsi-mist/70 border border-fnirsi-line px-3.5 py-2.5 text-sm leading-relaxed text-fnirsi-navy placeholder-fnirsi-muted/50 focus:outline-none focus:border-fnirsi-sky focus:bg-white transition-colors resize-none">As the holiday season approaches, we would like to express our sincere gratitude for your trust and partnership throughout 2026.
+
+It has been a pleasure working with you, and we truly appreciate being part of your journey.
+
+May this festive season bring you, your team, and your loved ones joy, peace, and happiness. May the New Year bring new opportunities, continued growth, and even greater success for us all.
+
+We look forward to continuing our partnership in 2027!</textarea>
+        </div>
+
+        <!-- Closing & Signature -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="input-closing" class="block text-xs font-semibold text-fnirsi-navy mb-1.5">
+              Closing
+            </label>
+            <input id="input-closing" type="text" value="Warm regards," class="w-full rounded-xl bg-fnirsi-mist/70 border border-fnirsi-line px-3.5 py-2.5 text-sm text-fnirsi-navy focus:outline-none focus:border-fnirsi-sky focus:bg-white transition-colors">
+          </div>
+          <div>
+            <label for="input-signature" class="block text-xs font-semibold text-fnirsi-navy mb-1.5">
+              Sender Signature
+            </label>
+            <textarea id="input-signature" rows="2" class="w-full rounded-xl bg-fnirsi-mist/70 border border-fnirsi-line px-3.5 py-2 text-sm leading-snug text-fnirsi-navy focus:outline-none focus:border-fnirsi-sky focus:bg-white transition-colors resize-none">Marina
+FNIRSI Team</textarea>
+          </div>
+        </div>
+
+        <!-- Clean Screen-Recording Mode Box -->
+        <div class="p-4 rounded-2xl bg-fnirsi-mist/80 border border-fnirsi-line space-y-2.5">
+          <div class="flex items-center gap-2 text-fnirsi-navy font-semibold text-xs">
+            <svg class="w-4 h-4 text-fnirsi-sky" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z"></path>
+            </svg>
+            <span>Clean Screen-Recording Mode</span>
+          </div>
+          <p class="text-xs text-fnirsi-muted leading-relaxed">
+            Hide the top-right floating toolbar completely before recording. Press <kbd class="px-1.5 py-0.5 rounded bg-white border border-fnirsi-line text-[11px] font-semibold text-fnirsi-navy">H</kbd> or double-click the top-right corner anytime to restore it.
+          </p>
+          <button id="btn-drawer-hide-toolbar" type="button" class="w-full py-2.5 px-4 rounded-xl bg-fnirsi-navy hover:bg-fnirsi-deep text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88"></path>
+            </svg>
+            <span>Hide Toolbar for Recording (Press H)</span>
+          </button>
+        </div>
+
+        <!-- Clickable Email Card Generator (Gmail / Outlook / Foxmail) -->
+        <div class="p-4 rounded-2xl bg-fnirsi-mist/80 border border-fnirsi-line space-y-2.5">
+          <div class="flex items-center gap-2 text-fnirsi-navy font-semibold text-xs">
+            <svg class="w-4 h-4 text-fnirsi-sky" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"></path>
+            </svg>
+            <span>Clickable Email Card (Paste into Email)</span>
+          </div>
+          <p class="text-xs text-fnirsi-muted leading-relaxed">
+            Copy this visual greeting card and press <kbd class="px-1.5 py-0.5 rounded bg-white border border-fnirsi-line text-[11px] font-semibold text-fnirsi-navy">Ctrl+V</kbd> directly into Gmail, Outlook, or Foxmail. Clicking it opens the customer's personalized interactive link.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button id="btn-copy-email-visual" type="button" class="py-2.5 px-3 rounded-xl bg-fnirsi-sky hover:bg-fnirsi-deep text-white text-xs font-semibold shadow-xs transition-colors flex items-center justify-center gap-1.5">
+              <span>Copy Visual Card</span>
+            </button>
+            <button id="btn-copy-email-html" type="button" class="py-2.5 px-3 rounded-xl bg-white hover:bg-fnirsi-mist border border-fnirsi-sky/30 text-fnirsi-sky text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
+              <span>Copy Email HTML</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drawer Footer -->
+      <div class="px-6 py-4 border-t border-fnirsi-line flex items-center justify-between gap-3">
+        <button id="btn-reset-text" type="button" class="text-xs font-medium text-fnirsi-muted hover:text-fnirsi-navy underline underline-offset-4 transition-colors">
+          Reset Default
+        </button>
+        <button id="btn-done-drawer" type="button" class="px-5 py-2.5 rounded-xl bg-fnirsi-navy text-white text-xs font-semibold hover:bg-fnirsi-deep transition-colors">
+          Apply &amp; Close
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Subtle Floating Feedback Toast -->
+  <div id="toast-banner" role="status" aria-live="polite" class="toast-banner fixed bottom-6 left-1/2 z-50 px-4 py-2.5 rounded-full bg-fnirsi-navy text-white text-xs font-medium shadow-lg">
+    Action completed
+  </div>
+
+  <!-- ============================================================
+       APPLICATION LOGIC: SNOW, SANTA SLEIGH, FIREWORKS, AUDIO & CLEAN MODE
+       ============================================================ -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------
+         1. DEFAULT CONTENT & B2B ENGLISH MESSAGE PRESETS
+         ---------------------------------------------------------- */
+      const DEFAULT_SIGNATURE = 'Marina\nFNIRSI Team';
+
+      const PRESETS = {
+        classic:
+          'As the holiday season approaches, we would like to express our sincere gratitude for your trust and partnership throughout 2026.\n\nIt has been a pleasure working with you, and we truly appreciate being part of your journey.\n\nMay this festive season bring you, your team, and your loved ones joy, peace, and happiness. May the New Year bring new opportunities, continued growth, and even greater success for us all.\n\nWe look forward to continuing our partnership in 2027!',
+        concise:
+          'Thank you for your valued partnership and support throughout 2026. Wishing you and your colleagues a joyful Christmas, a peaceful holiday season, and continued prosperity in 2027.',
+        forward:
+          'Reflecting on a remarkable year of collaboration and progress, we are deeply grateful for the trust you have placed in FNIRSI. Wishing you a joyful holiday season and looking forward to achieving new milestones together in 2027.',
+      };
+
+      /* ----------------------------------------------------------
+         2. DOM ELEMENT REFERENCES & APPLICATION STATE
+         ---------------------------------------------------------- */
+      const canvas = document.getElementById('fx-canvas');
+      const ctx = canvas.getContext('2d');
+
+      const floatingToolbar = document.getElementById('floating-toolbar');
+      const btnCustomize = document.getElementById('btn-customize');
+      const btnFireworks = document.getElementById('btn-fireworks');
+      const btnAudio = document.getElementById('btn-audio');
+      const iconAudioOff = document.getElementById('icon-audio-off');
+      const iconAudioOn = document.getElementById('icon-audio-on');
+      const tooltipAudio = document.getElementById('tooltip-audio');
+      const btnReplay = document.getElementById('btn-replay');
+      const btnHideToolbar = document.getElementById('btn-hide-toolbar');
+
+      const envelopeStage = document.getElementById('envelope-stage');
+      const envelopeTrigger = document.getElementById('envelope-trigger');
+      const cardStage = document.getElementById('card-stage');
+      const executiveCard = document.getElementById('executive-card');
+
+      const cardSalutation = document.getElementById('card-salutation');
+      const cardBody = document.getElementById('card-body');
+      const cardClosing = document.getElementById('card-closing');
+      const cardSignature = document.getElementById('card-signature');
+
+      const drawerBackdrop = document.getElementById('drawer-backdrop');
+      const btnCloseDrawer = document.getElementById('btn-close-drawer');
+      const btnDoneDrawer = document.getElementById('btn-done-drawer');
+      const btnDrawerHideToolbar = document.getElementById('btn-drawer-hide-toolbar');
+
+      const inputSalutation = document.getElementById('input-salutation');
+      const inputHostedUrl = document.getElementById('input-hosted-url');
+      const generatedLinkPreview = document.getElementById('generated-link-preview');
+      const btnCopyLink = document.getElementById('btn-copy-link');
+      const btnDownloadHtml = document.getElementById('btn-download-html');
+      const btnCopyEmailVisual = document.getElementById('btn-copy-email-visual');
+      const btnCopyEmailHtml = document.getElementById('btn-copy-email-html');
+
+      const inputBody = document.getElementById('input-body');
+      const inputClosing = document.getElementById('input-closing');
+      const inputSignature = document.getElementById('input-signature');
+      const presetButtons = document.querySelectorAll('.preset-btn');
+      const btnResetText = document.getElementById('btn-reset-text');
+      const toastBanner = document.getElementById('toast-banner');
+
+      let isCardOpen = false;
+      let isAnimatingStage = false;
+      let isToolbarHidden = false;
+      let isCleanMode = false;
+
+      /* ----------------------------------------------------------
+         3. CLEAN SCREEN-RECORDING MODE CONTROLS
+         ---------------------------------------------------------- */
+      function setToolbarHidden(hidden) {
+        isToolbarHidden = Boolean(hidden);
+        if (isToolbarHidden) {
+          floatingToolbar.classList.add('recording-hidden');
+          floatingToolbar.setAttribute('aria-hidden', 'true');
+        } else {
+          floatingToolbar.classList.remove('recording-hidden');
+          floatingToolbar.setAttribute('aria-hidden', 'false');
+        }
+      }
+
+      btnHideToolbar.addEventListener('click', () => {
+        closeDrawer();
+        setToolbarHidden(true);
+      });
+
+      btnDrawerHideToolbar.addEventListener('click', () => {
+        closeDrawer();
+        setToolbarHidden(true);
+      });
+
+      // Shortcut 'H' toggles toolbar visibility when not typing in a field
+      document.addEventListener('keydown', (e) => {
+        const active = document.activeElement;
+        const isEditingField =
+          active &&
+          (active.tagName === 'INPUT' ||
+            active.tagName === 'TEXTAREA' ||
+            active.isContentEditable);
+        if (isEditingField) return;
+
+        if (e.key === 'h' || e.key === 'H') {
+          e.preventDefault();
+          setToolbarHidden(!isToolbarHidden);
+        } else if (e.key === 'Escape' && drawerBackdrop.classList.contains('open')) {
+          closeDrawer();
+        }
+      });
+
+      // Double-click top-right corner to restore toolbar after recording
+      document.addEventListener('dblclick', (e) => {
+        if (isToolbarHidden && e.clientX > window.innerWidth - 180 && e.clientY < 110) {
+          setToolbarHidden(false);
+        }
+      });
+
+      /* ----------------------------------------------------------
+         4. URL PARAMETER SUPPORT & LIVE CUSTOMER URL BUILDER
+         ---------------------------------------------------------- */
+      function normalizeSalutation(rawValue) {
+        const trimmed = (rawValue || '').trim();
+        if (!trimmed) return 'Dear Valued Partner,';
+        const withPrefix = /^dear\b/i.test(trimmed) ? trimmed : `Dear ${trimmed}`;
+        return /[,:]$/.test(withPrefix) ? withPrefix : `${withPrefix},`;
+      }
+
+      function extractRecipientName(salutationText) {
+        return (salutationText || '')
+          .trim()
+          .replace(/^dear\s+/i, '')
+          .replace(/[,:]+$/, '')
+          .trim();
+      }
+
+      function detectDefaultHostedUrl() {
+        try {
+          const { protocol, hostname, origin, pathname } = window.location;
+          if (
+            (protocol === 'http:' || protocol === 'https:') &&
+            hostname &&
+            hostname !== 'localhost' &&
+            hostname !== '127.0.0.1' &&
+            !hostname.includes('usercontent') &&
+            !hostname.includes('webcontainer')
+          ) {
+            return origin + pathname;
+          }
+        } catch (err) {
+          // Fallback to default hosted URL
+        }
+        return 'https://hilarious-melomakarona-02e981.netlify.app/';
+      }
+
+      function buildCustomerShareUrl() {
+        const base = (inputHostedUrl.value || '').trim() || detectDefaultHostedUrl();
+        try {
+          const urlObj = new URL(base);
+          const recipientName = extractRecipientName(inputSalutation.value);
+          if (recipientName && recipientName.toLowerCase() !== 'valued partner') {
+            urlObj.searchParams.set('to', recipientName);
+          } else {
+            urlObj.searchParams.delete('to');
+          }
+
+          const senderName = (inputSignature.value || '').trim();
+          if (senderName && senderName !== DEFAULT_SIGNATURE) {
+            urlObj.searchParams.set('from', senderName);
+          } else {
+            urlObj.searchParams.delete('from');
+          }
+
+          urlObj.searchParams.set('clean', '1');
+          return urlObj.toString();
+        } catch (err) {
+          const cleanBase = base.split('?')[0];
+          const params = new URLSearchParams();
+          const recipientName = extractRecipientName(inputSalutation.value);
+          if (recipientName && recipientName.toLowerCase() !== 'valued partner') {
+            params.set('to', recipientName);
+          }
+          const senderName = (inputSignature.value || '').trim();
+          if (senderName && senderName !== DEFAULT_SIGNATURE) {
+            params.set('from', senderName);
+          }
+          params.set('clean', '1');
+          return `${cleanBase}?${params.toString()}`;
+        }
+      }
+
+      function updateGeneratedLinkPreview() {
+        if (generatedLinkPreview) {
+          generatedLinkPreview.textContent = buildCustomerShareUrl();
+        }
+      }
+
+      function syncBrowserAddressBar() {
+        try {
+          const { protocol } = window.location;
+          if (protocol !== 'http:' && protocol !== 'https:') return;
+          const urlObj = new URL(window.location.href);
+          const recipientName = extractRecipientName(inputSalutation.value);
+          if (recipientName && recipientName.toLowerCase() !== 'valued partner') {
+            urlObj.searchParams.set('to', recipientName);
+          } else {
+            urlObj.searchParams.delete('to');
+          }
+          window.history.replaceState({}, '', urlObj.toString());
+        } catch (err) {
+          // Ignore history errors in sandboxed iframes
+        }
+      }
+
+      function applyQueryParams() {
+        try {
+          inputHostedUrl.value = detectDefaultHostedUrl();
+
+          let searchStr = window.location.search;
+          if ((!searchStr || searchStr === '?') && window.location.hash.includes('?')) {
+            searchStr = window.location.hash.slice(window.location.hash.indexOf('?'));
+          }
+
+          const params = new URLSearchParams(searchStr);
+          const recipient =
+            params.get('to') ||
+            params.get('name') ||
+            params.get('client') ||
+            params.get('recipient');
+          const sender = params.get('from') || params.get('sender');
+          const clean = params.get('clean');
+
+          if (recipient && recipient.trim()) {
+            const formatted = normalizeSalutation(recipient);
+            inputSalutation.value = formatted;
+            cardSalutation.textContent = formatted;
+          }
+
+          if (sender && sender.trim()) {
+            inputSignature.value = sender.trim();
+            renderCardSignature(cardSignature, sender.trim());
+          }
+
+          if (clean === '1' || clean === 'true') {
+            isCleanMode = true;
+            cardSalutation.classList.remove(
+              'cursor-pointer',
+              'hover:bg-fnirsi-mist/80',
+              'hover:border-fnirsi-sky/25'
+            );
+            cardSalutation.removeAttribute('title');
+            setToolbarHidden(true);
+          }
+
+          updateGeneratedLinkPreview();
+        } catch (err) {
+          updateGeneratedLinkPreview();
+        }
+      }
+
+      // Run immediately so URL params populate before paint
+      applyQueryParams();
+
+      // Direct inline click-to-edit on the card's salutation line (when not in clean=1 client view)
+      cardSalutation.addEventListener('click', () => {
+        if (isCleanMode) return;
+        const currentName = extractRecipientName(cardSalutation.textContent);
+        cardSalutation.setAttribute('contenteditable', 'true');
+        cardSalutation.textContent = currentName === 'Valued Partner' ? '' : currentName;
+        cardSalutation.focus();
+
+        const range = document.createRange();
+        range.selectNodeContents(cardSalutation);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      });
+
+      function finishInlineSalutationEdit() {
+        if (cardSalutation.getAttribute('contenteditable') !== 'true') return;
+        cardSalutation.removeAttribute('contenteditable');
+        const formatted = normalizeSalutation(cardSalutation.textContent);
+        cardSalutation.textContent = formatted;
+        inputSalutation.value = formatted;
+        updateGeneratedLinkPreview();
+        syncBrowserAddressBar();
+        showToast(`Updated greeting & link for ${extractRecipientName(formatted)}`);
+      }
+
+      cardSalutation.addEventListener('blur', finishInlineSalutationEdit);
+      cardSalutation.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          cardSalutation.blur();
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          cardSalutation.removeAttribute('contenteditable');
+          cardSalutation.textContent = normalizeSalutation(inputSalutation.value);
+        }
+      });
+
+      /* ----------------------------------------------------------
+         5. CANVAS ENGINE: SNOWFALL, SANTA SLEIGH & SKY-BLUE FIREWORKS
+         ---------------------------------------------------------- */
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let bokehOrbs = [];
+      let snowflakes = [];
+      let particles = [];
+      let rockets = [];
+      let stardust = [];
+
+      // Gliding Santa Claus & Reindeer Sleigh state
+      const sleigh = {
+        x: -260,
+        y: Math.max(78, window.innerHeight * 0.13),
+        baseSpeed: 0.72,
+        boostTimer: 0,
+        bobPhase: 0,
+      };
+
+      const FIREWORK_PALETTES = [
+        ['#009AE6', '#38BDF8', '#BAE6FD'], // FNIRSI Sky-Blue
+        ['#C9AD6A', '#E8D8A6', '#009AE6'], // Champagne Gold & Sky-Blue
+        ['#0077B6', '#009AE6', '#7DD3FC'], // Deep Sapphire & Azure
+      ];
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        sleigh.y = Math.max(74, Math.min(130, height * 0.13));
+        initAtmosphere();
+      }
+
+      function initAtmosphere() {
+        const orbCount = Math.min(12, Math.max(6, Math.floor(width / 130)));
+        bokehOrbs = [];
+        for (let i = 0; i < orbCount; i++) {
+          bokehOrbs.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            radius: 36 + Math.random() * 64,
+            vx: (Math.random() - 0.5) * 0.16,
+            vy: -0.1 - Math.random() * 0.16,
+            alpha: 0.06 + Math.random() * 0.09,
+          });
+        }
+
+        const snowCount = Math.min(100, Math.max(45, Math.floor((width * height) / 16500)));
+        snowflakes = [];
+        for (let i = 0; i < snowCount; i++) {
+          const depth = Math.random();
+          snowflakes.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            radius: 1.1 + depth * 2.2,
+            speedY: 0.3 + depth * 0.9,
+            speedX: (Math.random() - 0.5) * 0.3,
+            swayAmp: 0.25 + depth * 0.45,
+            swayOffset: Math.random() * Math.PI * 2,
+            alpha: 0.24 + depth * 0.42,
+            isSkyTint: Math.random() > 0.35,
+          });
+        }
+      }
+
+      function triggerSleighFlyby() {
+        sleigh.boostTimer = 260;
+        if (sleigh.x > width + 60 || sleigh.x < -280) {
+          sleigh.x = -220;
+        }
+      }
+
+      function drawSantaSleigh(x, y, bob) {
+        ctx.save();
+        ctx.translate(x, y + bob);
+        const scale = width < 640 ? 0.68 : 0.86;
+        ctx.scale(scale, scale);
+
+        ctx.fillStyle = 'rgba(0, 154, 230, 0.22)';
+        ctx.strokeStyle = 'rgba(0, 154, 230, 0.28)';
+        ctx.lineWidth = 1.4;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        // Sleigh Runners
+        ctx.beginPath();
+        ctx.moveTo(0, 26);
+        ctx.quadraticCurveTo(28, 28, 52, 24);
+        ctx.quadraticCurveTo(60, 22, 62, 16);
+        ctx.stroke();
+
+        // Sleigh Body
+        ctx.beginPath();
+        ctx.moveTo(4, 14);
+        ctx.quadraticCurveTo(10, 24, 28, 24);
+        ctx.lineTo(48, 24);
+        ctx.quadraticCurveTo(54, 18, 50, 12);
+        ctx.lineTo(36, 15);
+        ctx.quadraticCurveTo(22, 16, 12, 8);
+        ctx.closePath();
+        ctx.fill();
+
+        // Santa Silhouette & Hat
+        ctx.beginPath();
+        ctx.arc(24, 9, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(24, 2, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+        // Flowing Santa Hat
+        ctx.beginPath();
+        ctx.moveTo(21, 0);
+        ctx.quadraticCurveTo(15, -4, 11, 0);
+        ctx.lineTo(25, 0);
+        ctx.closePath();
+        ctx.fill();
+
+        // Reins connecting Sleigh to Reindeer
+        ctx.beginPath();
+        ctx.moveTo(48, 14);
+        ctx.quadraticCurveTo(68, 18, 86, 13);
+        ctx.moveTo(86, 13);
+        ctx.quadraticCurveTo(106, 17, 126, 12);
+        ctx.stroke();
+
+        // Helper to draw sleek leaping reindeer silhouette
+        function drawReindeer(rx, ry, phaseOffset) {
+          const gallop = Math.sin(sleigh.bobPhase * 2.2 + phaseOffset) * 2.5;
+          ctx.save();
+          ctx.translate(rx, ry + gallop * 0.4);
+
+          // Torso
+          ctx.beginPath();
+          ctx.ellipse(0, 13, 9, 4.2, -0.12, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Neck & Head
+          ctx.beginPath();
+          ctx.moveTo(6, 11);
+          ctx.lineTo(11, 4);
+          ctx.lineTo(16, 5);
+          ctx.lineTo(15, 8);
+          ctx.lineTo(9, 13);
+          ctx.closePath();
+          ctx.fill();
+
+          // Antlers
+          ctx.beginPath();
+          ctx.moveTo(11, 4);
+          ctx.lineTo(9, -2);
+          ctx.moveTo(10, 1);
+          ctx.lineTo(13, -1);
+          ctx.stroke();
+
+          // Leaping Legs
+          ctx.beginPath();
+          ctx.moveTo(-6, 16);
+          ctx.lineTo(-11 - gallop * 0.6, 23);
+          ctx.moveTo(6, 15);
+          ctx.lineTo(13 + gallop * 0.6, 21);
+          ctx.stroke();
+
+          ctx.restore();
+        }
+
+        drawReindeer(88, 0, 0);
+        drawReindeer(128, -2, 1.1);
+
+        // Glowing Rudolph Nose Sparkle on Lead Reindeer
+        ctx.beginPath();
+        ctx.arc(143, 4, 2.1, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(201, 173, 106, 0.85)';
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function createFireworkBurst(x, y) {
+        const palette = FIREWORK_PALETTES[Math.floor(Math.random() * FIREWORK_PALETTES.length)];
+        const count = 42 + Math.floor(Math.random() * 18);
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
+          const speed = 1.5 + Math.random() * 3.7;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 0.95,
+            decay: 0.012 + Math.random() * 0.012,
+            radius: 1.3 + Math.random() * 1.7,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            trail: [],
+          });
+        }
+      }
+
+      function launchFirework(targetX, targetY) {
+        const startX = targetX !== undefined ? targetX : width * (0.18 + Math.random() * 0.64);
+        const endY = targetY !== undefined ? targetY : height * (0.14 + Math.random() * 0.32);
+        rockets.push({
+          x: startX,
+          y: height + 10,
+          targetY: endY,
+          vy: -(9.2 + Math.random() * 3.2),
+          color: Math.random() > 0.4 ? '#009AE6' : '#C9AD6A',
+        });
+      }
+
+      function launchCelebrationSalvo() {
+        triggerSleighFlyby();
+        const positions = [0.22, 0.5, 0.78, 0.35, 0.65];
+        positions.forEach((ratio, idx) => {
+          setTimeout(() => {
+            launchFirework(width * ratio, height * (0.15 + Math.random() * 0.2));
+          }, idx * 230);
+        });
+      }
+
+      let frameTime = 0;
+      function animateCanvas() {
+        frameTime += 0.012;
+        ctx.clearRect(0, 0, width, height);
+
+        // 1. Soft floating ice-blue bokeh orbs
+        for (let i = 0; i < bokehOrbs.length; i++) {
+          const orb = bokehOrbs[i];
+          orb.x += orb.vx;
+          orb.y += orb.vy;
+
+          if (orb.y < -orb.radius) {
+            orb.y = height + orb.radius;
+            orb.x = Math.random() * width;
+          }
+          if (orb.x > width + orb.radius) orb.x = -orb.radius;
+          if (orb.x < -orb.radius) orb.x = width + orb.radius;
+
+          const grad = ctx.createRadialGradient(orb.x, orb.y, 0, orb.x, orb.y, orb.radius);
+          grad.addColorStop(0, `rgba(0, 154, 230, ${orb.alpha})`);
+          grad.addColorStop(1, 'rgba(0, 154, 230, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(orb.x, orb.y, orb.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 2. Gliding Santa Claus & Reindeer Sleigh + Stardust Trail
+        sleigh.bobPhase += 0.045;
+        const speedMult = sleigh.boostTimer > 0 ? 2.4 : 1;
+        if (sleigh.boostTimer > 0) sleigh.boostTimer--;
+        sleigh.x += sleigh.baseSpeed * speedMult;
+        if (sleigh.x > width + 180) {
+          sleigh.x = -240;
+        }
+        const bobY = Math.sin(sleigh.bobPhase) * 5;
+
+        if (Math.random() < 0.45) {
+          stardust.push({
+            x: sleigh.x + 8,
+            y: sleigh.y + bobY + 14 + (Math.random() - 0.5) * 8,
+            vx: -0.35 - Math.random() * 0.4,
+            vy: (Math.random() - 0.5) * 0.25,
+            alpha: 0.7,
+            radius: 1 + Math.random() * 1.4,
+            gold: Math.random() > 0.45,
+          });
+        }
+
+        for (let i = stardust.length - 1; i >= 0; i--) {
+          const sd = stardust[i];
+          sd.x += sd.vx;
+          sd.y += sd.vy;
+          sd.alpha -= 0.014;
+          if (sd.alpha <= 0) {
+            stardust.splice(i, 1);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.arc(sd.x, sd.y, sd.radius, 0, Math.PI * 2);
+          ctx.fillStyle = sd.gold
+            ? `rgba(201, 173, 106, ${sd.alpha})`
+            : `rgba(0, 154, 230, ${sd.alpha * 0.7})`;
+          ctx.fill();
+        }
+
+        drawSantaSleigh(sleigh.x, sleigh.y, bobY);
+
+        // 3. Delicate Snowfall
+        for (let i = 0; i < snowflakes.length; i++) {
+          const s = snowflakes[i];
+          s.y += s.speedY;
+          s.x += s.speedX + Math.sin(frameTime + s.swayOffset) * s.swayAmp;
+
+          if (s.y > height + 8) {
+            s.y = -8;
+            s.x = Math.random() * width;
+          }
+          if (s.x > width + 8) s.x = -8;
+          if (s.x < -8) s.x = width + 8;
+
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+          ctx.fillStyle = s.isSkyTint
+            ? `rgba(0, 154, 230, ${s.alpha * 0.45})`
+            : `rgba(255, 255, 255, ${Math.min(0.95, s.alpha + 0.35)})`;
+          ctx.fill();
+        }
+
+        // 4. Rising Firework Rockets
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          const r = rockets[i];
+          r.y += r.vy;
+          r.vy *= 0.975;
+
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, 2.2, 0, Math.PI * 2);
+          ctx.fillStyle = r.color;
+          ctx.fill();
+
+          if (r.y <= r.targetY || r.vy > -1.5) {
+            createFireworkBurst(r.x, r.y);
+            rockets.splice(i, 1);
+          }
+        }
+
+        // 5. Firework Particles
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.trail.push({ x: p.x, y: p.y });
+          if (p.trail.length > 5) p.trail.shift();
+
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.982;
+          p.vy = p.vy * 0.982 + 0.042;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          if (p.trail.length > 1) {
+            ctx.beginPath();
+            ctx.moveTo(p.trail[0].x, p.trail[0].y);
+            for (let t = 1; t < p.trail.length; t++) {
+              ctx.lineTo(p.trail[t].x, p.trail[t].y);
+            }
+            ctx.strokeStyle = p.color;
+            ctx.globalAlpha = p.alpha * 0.4;
+            ctx.lineWidth = p.radius * 0.85;
+            ctx.stroke();
+          }
+
+          ctx.globalAlpha = p.alpha;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        requestAnimationFrame(animateCanvas);
+      }
+
+      /* ----------------------------------------------------------
+         6. SMOOTH ENVELOPE -> GREETING CARD CHOREOGRAPHY
+         ---------------------------------------------------------- */
+      function openEnvelope() {
+        if (isCardOpen || isAnimatingStage) return;
+        isAnimatingStage = true;
+        envelopeStage.classList.add('opening');
+
+        setTimeout(() => {
+          launchCelebrationSalvo();
+        }, 360);
+
+        setTimeout(() => {
+          envelopeStage.classList.add('receded');
+          cardStage.classList.add('visible');
+          cardStage.setAttribute('aria-hidden', 'false');
+          isCardOpen = true;
+          isAnimatingStage = false;
+        }, 760);
+      }
+
+      function replayEnvelope() {
+        if (isAnimatingStage) return;
+        isAnimatingStage = true;
+        cardStage.classList.remove('visible');
+        cardStage.setAttribute('aria-hidden', 'true');
+        executiveCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+
+        setTimeout(() => {
+          envelopeStage.classList.remove('receded');
+          setTimeout(() => {
+            envelopeStage.classList.remove('opening');
+            isCardOpen = false;
+            isAnimatingStage = false;
+          }, 120);
+        }, 420);
+      }
+
+      envelopeTrigger.addEventListener('click', openEnvelope);
+      envelopeTrigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openEnvelope();
+        }
+      });
+
+      /* ----------------------------------------------------------
+         7. SUBTLE 3D PARALLAX TILT ON CARD (DESKTOP)
+         ---------------------------------------------------------- */
+      executiveCard.addEventListener('mousemove', (e) => {
+        if (!isCardOpen || window.innerWidth < 768) return;
+        const rect = executiveCard.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        const rotateY = x * 5;
+        const rotateX = -y * 5;
+        executiveCard.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+      });
+
+      executiveCard.addEventListener('mouseleave', () => {
+        executiveCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      });
+
+      /* ----------------------------------------------------------
+         8. WEB AUDIO API: SYNTHESIZED 'SILENT NIGHT' MUSIC BOX
+         ---------------------------------------------------------- */
+      let audioCtx = null;
+      let isPlayingAudio = false;
+      let melodyTimer = null;
+      let noteIndex = 0;
+
+      const MELODY = [
+        { f: 392.0, d: 0.75 },
+        { f: 440.0, d: 0.35 },
+        { f: 392.0, d: 0.55 },
+        { f: 329.63, d: 1.2 },
+        { f: 392.0, d: 0.75 },
+        { f: 440.0, d: 0.35 },
+        { f: 392.0, d: 0.55 },
+        { f: 329.63, d: 1.2 },
+        { f: 587.33, d: 0.9 },
+        { f: 587.33, d: 0.5 },
+        { f: 493.88, d: 1.2 },
+        { f: 523.25, d: 0.9 },
+        { f: 523.25, d: 0.5 },
+        { f: 392.0, d: 1.3 },
+      ];
+
+      function playMusicBoxNote(freq, duration) {
+        if (!audioCtx) return;
+        try {
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const overtone = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+
+          overtone.type = 'triangle';
+          overtone.frequency.setValueAtTime(freq * 2, now);
+
+          const overtoneGain = audioCtx.createGain();
+          overtoneGain.gain.setValueAtTime(0.07, now);
+          overtoneGain.gain.exponentialRampToValueAtTime(0.001, now + duration * 0.9);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.08, now + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + duration * 1.45);
+
+          osc.connect(gain);
+          overtone.connect(overtoneGain);
+          overtoneGain.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now);
+          overtone.start(now);
+          osc.stop(now + duration * 1.5);
+          overtone.stop(now + duration * 1.5);
+        } catch (err) {
+          // Ignore audio context errors
+        }
+      }
+
+      function scheduleNextNote() {
+        if (!isPlayingAudio) return;
+        const note = MELODY[noteIndex % MELODY.length];
+        playMusicBoxNote(note.f, note.d);
+        noteIndex++;
+        melodyTimer = setTimeout(scheduleNextNote, note.d * 1000);
+      }
+
+      function toggleAudio() {
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+        } catch (err) {
+          return;
+        }
+
+        isPlayingAudio = !isPlayingAudio;
+        btnAudio.setAttribute('aria-pressed', String(isPlayingAudio));
+
+        if (isPlayingAudio) {
+          iconAudioOff.classList.add('hidden');
+          iconAudioOn.classList.remove('hidden');
+          tooltipAudio.textContent = 'Music: On';
+          scheduleNextNote();
+        } else {
+          iconAudioOff.classList.remove('hidden');
+          iconAudioOn.classList.add('hidden');
+          tooltipAudio.textContent = 'Music: Off';
+          clearTimeout(melodyTimer);
+        }
+      }
+
+      /* ----------------------------------------------------------
+         9. CUSTOMIZATION DRAWER, LINK COPY & STANDALONE HTML EXPORT
+         ---------------------------------------------------------- */
+      function showToast(message) {
+        if (isToolbarHidden) return;
+        toastBanner.textContent = message;
+        toastBanner.classList.add('show');
+        setTimeout(() => {
+          toastBanner.classList.remove('show');
+        }, 2800);
+      }
+
+      function openDrawer() {
+        drawerBackdrop.classList.add('open');
+      }
+
+      function closeDrawer() {
+        drawerBackdrop.classList.remove('open');
+      }
+
+      function renderCardBodyParagraphs(containerEl, rawText) {
+        if (!containerEl) return;
+        const paragraphs = (rawText || PRESETS.classic)
+          .split(/\n+/)
+          .map((line) => line.trim())
+          .filter(Boolean);
+        containerEl.innerHTML = '';
+        paragraphs.forEach((paraText) => {
+          const p = document.createElement('p');
+          p.textContent = paraText;
+          containerEl.appendChild(p);
+        });
+      }
+
+      function renderCardSignature(containerEl, rawSig) {
+        if (!containerEl) return;
+        const lines = (rawSig || DEFAULT_SIGNATURE)
+          .split(/\n+/)
+          .map((line) => line.trim())
+          .filter(Boolean);
+        containerEl.innerHTML = '';
+        lines.forEach((lineText, idx) => {
+          const p = document.createElement('p');
+          if (idx === 0) {
+            p.className = 'text-sm sm:text-base font-semibold text-fnirsi-navy';
+          } else {
+            p.className = 'text-xs sm:text-sm font-medium text-fnirsi-slate mt-0.5';
+          }
+          p.textContent = lineText;
+          containerEl.appendChild(p);
+        });
+      }
+
+      function syncCardText() {
+        const formattedSalutation = normalizeSalutation(inputSalutation.value);
+        cardSalutation.textContent = formattedSalutation;
+        renderCardBodyParagraphs(cardBody, inputBody.value.trim() || PRESETS.classic);
+        cardClosing.textContent = inputClosing.value.trim() || 'Warm regards,';
+        renderCardSignature(cardSignature, inputSignature.value.trim() || DEFAULT_SIGNATURE);
+        updateGeneratedLinkPreview();
+        syncBrowserAddressBar();
+      }
+
+      inputSalutation.addEventListener('input', syncCardText);
+      inputSalutation.addEventListener('blur', () => {
+        inputSalutation.value = normalizeSalutation(inputSalutation.value);
+        syncCardText();
+      });
+      inputHostedUrl.addEventListener('input', updateGeneratedLinkPreview);
+      inputBody.addEventListener('input', syncCardText);
+      inputClosing.addEventListener('input', syncCardText);
+      inputSignature.addEventListener('input', syncCardText);
+
+      presetButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-preset');
+          if (PRESETS[key]) {
+            inputBody.value = PRESETS[key];
+            syncCardText();
+
+            presetButtons.forEach((b) => {
+              b.classList.remove('border-fnirsi-sky', 'bg-fnirsi-sky', 'text-white');
+              b.classList.add('border-fnirsi-line', 'bg-fnirsi-mist/70', 'text-fnirsi-navy');
+            });
+            btn.classList.remove('border-fnirsi-line', 'bg-fnirsi-mist/70', 'text-fnirsi-navy');
+            btn.classList.add('border-fnirsi-sky', 'bg-fnirsi-sky', 'text-white');
+          }
+        });
+      });
+
+      btnResetText.addEventListener('click', () => {
+        inputSalutation.value = 'Dear Valued Partner,';
+        inputBody.value = PRESETS.classic;
+        inputClosing.value = 'Warm regards,';
+        inputSignature.value = DEFAULT_SIGNATURE;
+        presetButtons.forEach((b) => {
+          const isClassic = b.getAttribute('data-preset') === 'classic';
+          b.classList.toggle('border-fnirsi-sky', isClassic);
+          b.classList.toggle('bg-fnirsi-sky', isClassic);
+          b.classList.toggle('text-white', isClassic);
+          b.classList.toggle('border-fnirsi-line', !isClassic);
+          b.classList.toggle('bg-fnirsi-mist/70', !isClassic);
+          b.classList.toggle('text-fnirsi-navy', !isClassic);
+        });
+        syncCardText();
+      });
+
+      function copyTextFallback(text) {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+      }
+
+      btnCopyLink.addEventListener('click', () => {
+        try {
+          const shareUrl = buildCustomerShareUrl();
+          copyTextFallback(shareUrl);
+          showToast('Customer link copied to clipboard!');
+        } catch (err) {
+          showToast('Unable to copy link in preview.');
+        }
+      });
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function buildEmailCardMarkup() {
+        const targetUrl = escapeHtml(buildCustomerShareUrl());
+        const salutation = escapeHtml(normalizeSalutation(inputSalutation.value));
+        const rawParagraphs = (inputBody.value.trim() || PRESETS.classic)
+          .split(/\n+/)
+          .map((line) => line.trim())
+          .filter(Boolean);
+        const bodyHtml = rawParagraphs
+          .map((para, idx) => {
+            const mb = idx === rawParagraphs.length - 1 ? '0' : '9px';
+            return `<p style="margin:0 0 ${mb} 0;">${escapeHtml(para)}</p>`;
+          })
+          .join('');
+        const closingText = escapeHtml(inputClosing.value.trim() || 'Warm regards,');
+        const signatureText = escapeHtml(inputSignature.value.trim() || DEFAULT_SIGNATURE).replace(/\n/g, '<br />');
+
+        return `
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F0F7FC;padding:28px 16px;font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <tr>
+    <td align="center">
+      <a href="${targetUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit;display:block;max-width:560px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background-color:#FFFFFF;border:1px solid #DCEBF7;border-radius:16px;overflow:hidden;box-shadow:0 12px 32px rgba(15,41,66,0.08);">
+          <tr>
+            <td style="padding:24px 32px 16px 32px;border-bottom:1px solid #DCEBF7;text-align:left;">
+              <span style="font-size:21px;font-weight:800;letter-spacing:0.06em;color:#009AE6;">FNIRSI</span><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background-color:#F39200;margin-left:3px;vertical-align:super;"></span><span style="display:inline-block;width:5px;height:5px;border-radius:50%;background-color:#009944;margin-left:2px;vertical-align:super;"></span><span style="display:inline-block;width:4px;height:4px;border-radius:50%;background-color:#009AE6;margin-left:2px;vertical-align:super;"></span>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:22px 32px 22px 32px;text-align:left;">
+              <div style="font-size:26px;font-weight:700;color:#0F2942;line-height:1.25;margin:0 0 6px 0;">Season's Greetings</div>
+              <div style="font-size:14px;font-weight:600;color:#009AE6;margin:0 0 16px 0;">Merry Christmas &amp; Best Wishes for 2027</div>
+              <div style="font-size:15px;font-weight:600;color:#0F2942;margin:0 0 8px 0;">${salutation}</div>
+              <div style="font-size:14px;line-height:1.58;color:#334E68;margin:0 0 20px 0;">${bodyHtml}</div>
+              <div style="display:inline-block;background-color:#009AE6;color:#FFFFFF;font-size:13px;font-weight:600;padding:11px 22px;border-radius:999px;">
+                Open Interactive Greeting Card &rarr;
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:16px 32px 22px 32px;border-top:1px solid #DCEBF7;text-align:left;">
+              <div style="font-size:12px;color:#627D98;margin:0 0 12px 0;">${closingText}</div>
+              <div style="font-size:14px;font-weight:600;color:#0F2942;line-height:1.45;margin:0;">${signatureText}</div>
+            </td>
+          </tr>
+        </table>
+      </a>
+    </td>
+  </tr>
+</table>`.trim();
+      }
+
+      btnCopyEmailVisual.addEventListener('click', () => {
+        try {
+          const markup = buildEmailCardMarkup();
+          const container = document.createElement('div');
+          container.innerHTML = markup;
+          container.style.position = 'fixed';
+          container.style.left = '-9999px';
+          document.body.appendChild(container);
+
+          const range = document.createRange();
+          range.selectNodeContents(container);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          document.execCommand('copy');
+          selection.removeAllRanges();
+          document.body.removeChild(container);
+
+          showToast('Visual email card copied! Press Ctrl+V in your email.');
+        } catch (err) {
+          showToast('Unable to copy visual card.');
+        }
+      });
+
+      btnCopyEmailHtml.addEventListener('click', () => {
+        try {
+          copyTextFallback(buildEmailCardMarkup());
+          showToast('Email HTML snippet copied to clipboard!');
+        } catch (err) {
+          showToast('Unable to copy HTML snippet.');
+        }
+      });
+
+      btnDownloadHtml.addEventListener('click', () => {
+        try {
+          const clone = document.documentElement.cloneNode(true);
+
+          // Strip any preview-environment injected scripts or duplicate runtime styles
+          clone.querySelectorAll('[data-bard-client-injected="true"]').forEach((el) => el.remove());
+          clone.querySelectorAll('style').forEach((styleEl) => {
+            if (styleEl.id !== 'custom-styles') {
+              styleEl.remove();
+            }
+          });
+
+          const clonedDrawer = clone.querySelector('#drawer-backdrop');
+          if (clonedDrawer) clonedDrawer.classList.remove('open');
+
+          const clonedToolbar = clone.querySelector('#floating-toolbar');
+          if (clonedToolbar) {
+            clonedToolbar.classList.remove('recording-hidden');
+            clonedToolbar.setAttribute('aria-hidden', 'false');
+          }
+
+          const clonedEnv = clone.querySelector('#envelope-stage');
+          if (clonedEnv) clonedEnv.classList.remove('opening', 'receded');
+
+          const clonedCard = clone.querySelector('#card-stage');
+          if (clonedCard) {
+            clonedCard.classList.remove('visible');
+            clonedCard.setAttribute('aria-hidden', 'true');
+          }
+
+          const clonedToast = clone.querySelector('#toast-banner');
+          if (clonedToast) clonedToast.classList.remove('show');
+
+          const cSal = clone.querySelector('#input-salutation');
+          const cUrl = clone.querySelector('#input-hosted-url');
+          const cBody = clone.querySelector('#input-body');
+          const cClose = clone.querySelector('#input-closing');
+          const cSig = clone.querySelector('#input-signature');
+          const cCardSal = clone.querySelector('#card-salutation');
+          const cCardBody = clone.querySelector('#card-body');
+          const cCardClose = clone.querySelector('#card-closing');
+          const cCardSig = clone.querySelector('#card-signature');
+
+          const normSal = normalizeSalutation(inputSalutation.value);
+          if (cSal) cSal.setAttribute('value', normSal);
+          if (cUrl) cUrl.setAttribute('value', inputHostedUrl.value);
+          if (cBody) cBody.textContent = inputBody.value;
+          if (cClose) cClose.setAttribute('value', inputClosing.value);
+          if (cSig) cSig.textContent = inputSignature.value;
+
+          if (cCardSal) cCardSal.textContent = normSal;
+          if (cCardBody) renderCardBodyParagraphs(cCardBody, inputBody.value);
+          if (cCardClose) cCardClose.textContent = inputClosing.value;
+          if (cCardSig) renderCardSignature(cCardSig, inputSignature.value);
+
+          const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+          const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = 'index.html';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url);
+
+          showToast('Clean index.html downloaded!');
+        } catch (err) {
+          showToast('Could not generate file in this preview.');
+        }
+      });
+
+      /* ----------------------------------------------------------
+         10. GLOBAL EVENT LISTENERS & INITIALIZATION
+         ---------------------------------------------------------- */
+      btnCustomize.addEventListener('click', openDrawer);
+      btnCloseDrawer.addEventListener('click', closeDrawer);
+      btnDoneDrawer.addEventListener('click', closeDrawer);
+      drawerBackdrop.addEventListener('click', (e) => {
+        if (e.target === drawerBackdrop) closeDrawer();
+      });
+
+      btnFireworks.addEventListener('click', launchCelebrationSalvo);
+      btnAudio.addEventListener('click', toggleAudio);
+      btnReplay.addEventListener('click', replayEnvelope);
+
+      canvas.addEventListener('click', (e) => {
+        createFireworkBurst(e.clientX, e.clientY);
+      });
+
+      window.addEventListener('resize', resizeCanvas);
+
+      window.onload = function () {
+        applyQueryParams();
+        updateGeneratedLinkPreview();
+        resizeCanvas();
+        animateCanvas();
+      };
+    })();
+  </script>
+
+</body></html>
